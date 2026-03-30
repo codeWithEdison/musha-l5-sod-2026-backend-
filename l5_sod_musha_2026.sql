@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS l5_sod_musha_2026;
+USE l5_sod_musha_2026;
+
+CREATE TABLE classes (
+  class_id INT AUTO_INCREMENT PRIMARY KEY,
+  class_name VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO classes (class_name) VALUES
+('L5 SOD'),
+('L3 SOD');
+
+CREATE TABLE courses (
+  cs_id INT AUTO_INCREMENT PRIMARY KEY,
+  course_name VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO courses (course_name) VALUES
+('Backend Development'),
+('Database Systems');
+
+CREATE TABLE students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(255) NOT NULL,
+  age INT,
+  nid VARCHAR(20),
+  class_id INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO students (full_name, age, nid, class_id) VALUES
+('Aline Hirwa', 12, '111111111', 1),
+('Uwase Alice', 15, '122222', 2);
